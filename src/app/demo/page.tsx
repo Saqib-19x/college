@@ -266,7 +266,7 @@ export default function DemoPage() {
           </h2>
           <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
             A unified platform for admissions, academics, fees, HR, library, placements, and more.
-            Built with shadcn/ui. Click any module to open it in the app.
+            Click any module to open it in the app.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button asChild size="lg">
@@ -344,7 +344,7 @@ export default function DemoPage() {
       </main>
 
       <footer className="border-t py-6 text-center text-sm text-muted-foreground">
-        College ERM · Lakeside College · Built with shadcn/ui
+        College ERM · Lakeside College
       </footer>
     </div>
   );
