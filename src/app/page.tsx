@@ -1,65 +1,135 @@
-import Image from "next/image";
+import Link from "next/link";
+
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ErmSection } from "@/components/erm-section";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="flex flex-col gap-6">
+      <section className="flex flex-wrap items-center justify-between gap-4 rounded-xl border bg-background/80 p-4">
+        <div>
+          <h2 className="text-lg font-semibold">College ERM overview</h2>
+          <p className="text-sm text-muted-foreground">
+            Campus pulse, quick actions, and module shortcuts.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+        <Button size="lg" asChild>
+          <Link href="/demo">Show demo</Link>
+        </Button>
+      </section>
+
+      <section className="grid gap-4 md:grid-cols-4">
+        {[
+          { label: "Active students", value: "5,214", delta: "+112" },
+          { label: "Faculty", value: "214", delta: "+6" },
+          { label: "Open applications", value: "1,042", delta: "+48" },
+          { label: "Outstanding dues", value: "$184k", delta: "-3%" },
+        ].map((stat) => (
+          <Card key={stat.label}>
+            <CardHeader className="pb-2">
+              <CardTitle className="text-sm font-medium text-muted-foreground">
+                {stat.label}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="flex items-center justify-between">
+              <div className="text-2xl font-semibold">{stat.value}</div>
+              <Badge variant="secondary">{stat.delta}</Badge>
+            </CardContent>
+          </Card>
+        ))}
+      </section>
+
+      <section className="grid gap-4 lg:grid-cols-[1.5fr,1fr]">
+        <ErmSection
+          title="Campus pulse"
+          description="Quick signals from key operations across the college."
+          highlights={[
+            "Admissions reviews on track",
+            "Attendance compliance 94%",
+            "Exam schedule approved",
+            "Library footfall steady",
+            "Placement week starts Monday",
+          ]}
+          metrics={[
+            { label: "Applicants processed", value: "742 / 880" },
+            { label: "Classes scheduled", value: "186" },
+            { label: "Payments this week", value: "$96k" },
+          ]}
+        />
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-lg font-semibold">
+              Quick actions
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            {[
+              "Publish admission merit list",
+              "Generate hall tickets",
+              "Send attendance alerts",
+              "Run fee due report",
+            ].map((action) => (
+              <Button
+                key={action}
+                variant="outline"
+                className="w-full justify-start"
+              >
+                {action}
+              </Button>
+            ))}
+          </CardContent>
+        </Card>
+      </section>
+
+      <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        {[
+          {
+            title: "Admissions",
+            items: [
+              "Online application",
+              "Merit list workflows",
+              "Seat allocation",
+            ],
+          },
+          {
+            title: "Academics",
+            items: ["Course setup", "Timetables", "Faculty allocation"],
+          },
+          {
+            title: "Attendance",
+            items: ["Student tracking", "Shortage alerts", "Eligibility rules"],
+          },
+          {
+            title: "Exams",
+            items: ["Scheduling", "Marks entry", "Result publishing"],
+          },
+          {
+            title: "Finance",
+            items: ["Fee plans", "Payments", "Receipts & invoices"],
+          },
+          {
+            title: "HRMS",
+            items: ["Recruitment", "Payroll", "Workload analysis"],
+          },
+        ].map((module) => (
+          <Card key={module.title}>
+            <CardHeader>
+              <CardTitle className="text-base font-semibold">
+                {module.title}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="flex flex-wrap gap-2">
+              {module.items.map((item) => (
+                <Badge key={item} variant="outline">
+                  {item}
+                </Badge>
+              ))}
+            </CardContent>
+          </Card>
+        ))}
+      </section>
     </div>
   );
 }
